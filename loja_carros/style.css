@@ -1,0 +1,137 @@
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #0715224b; /* Novo cinza de fundo */
+    header {
+    /* Mude esta linha para a cor que você quiser */
+    background-color: #343a40; /* Ex: um azul escuro */
+    
+    /* O resto do seu código fica igual... */
+    color: white; 
+    padding: 1rem;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+}
+header nav a {
+    
+    color: #FFF; /* 1. Texto fica BRANCO */
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0 10px;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    /* 2. Adiciona o contorno PRETO */
+    text-shadow: 
+        -1px -1px 0 #000,  
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+}
+    
+color: rgb(14, 12, 12); /* Cor do texto */
+    text-decoration: none; /* Tira o sublinhado */
+    font-weight: bold; /* Deixa em negrito */
+    padding: 0 10px; /* Adiciona espaço entre os links */
+    font-size: 1rem; /* Tamanho da fonte */
+}
+
+header nav a:hover {
+    color: #007bff; /* Ou a cor que você quiser no hover */
+    transform: translateY(-3px); /* Move 3 pixels para cima */
+}
+
+main { max-width: 1200px; margin: 1rem auto; padding: 1rem; }
+
+/* Form do Admin */
+.form-container { background-color: white; padding: 1.5rem; border-radius: 5px; margin-bottom: 2rem; }
+.form-container input {
+    width: 100%; padding: 0.75rem; margin-bottom: 1rem;
+    border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
+}
+.form-container button {
+    background-color: #007bff; color: white; padding: 0.75rem 1.5rem;
+    border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;
+}
+.mensagem { background-color: #d4edda; color: #155724; padding: 1rem; border-radius: 5px; }
+
+/* Lista do Admin */
+.container-carros-admin { display: flex; flex-direction: column; gap: 0.5rem; }
+.carro-card-admin {
+    background: white; padding: 1rem; border: 1px solid #ddd;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.btn-excluir {
+    background-color: #dc3545; color: white; text-decoration: none;
+    padding: 0.5rem 1rem; border-radius: 5px;
+}
+
+/* Vitrine da Loja */
+.container-carros {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;
+}
+.carro-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
+    overflow: hidden; /* Garante que a imagem não saia da borda */
+    transition: transform 0.4s ease; /* Para a animação de hover */
+    border: 2px solid #f8f4f4; /* Borda simples, ajuste a cor e espessura */
+}
+
+.carro-card:hover { /* Adicione este novo bloco para o hover */
+    transform: translateY(-5px); /* Move o card 5px para cima */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Sombra mais forte no hover */
+}
+
+/* E também a borda para a imagem dentro do card */
+.carro-card img {
+    width: 100%;
+    height: 200px; /* Altura fixa para as imagens */
+    object-fit: cover; /* Garante que a imagem preencha sem distorcer */
+    border-bottom: 1px solid #101011; /* Linha sutil abaixo da imagem */
+    padding: 8px; /* Espaço entre a borda do card e a imagem */
+    border-radius: 12px; /* Arredonda as pontas da imagem também */
+}
+
+/* PASSO 3.1: ESTILIZA O BACKGROUND-IMAGE COM OPACIDADE */
+.background-image {
+    position: fixed; /* Fixa a imagem no lugar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* CRÍTICO: Envia a imagem para TRÁS de todo o conteúdo */
+    z-index: -1; 
+    
+    /* Configurações da Imagem (Ajuste o caminho se necessário: 'img/' ) */
+    background-image: url('img/carro_fundo_menu.jpg'); 
+    background-size: cover; /* Faz a imagem cobrir toda a área */
+    background-position: center center;
+    background-repeat: no-repeat;
+    
+    /* Efeito de Opacidade/Esmaecimento */
+    /* Cria uma camada escura semi-transparente sobre a imagem (0.4 = 40% opaco) */
+    background-color: rgba(0, 0, 0, 0.4); 
+    background-blend-mode: multiply; /* Mistura a cor preta com a imagem para esmaecer */
+}
+
+
+/* PASSO 3.2: TRAZ O CONTEÚDO PRINCIPAL PARA FRENTE */
+/* header e main são os elementos que contêm seu menu e a lista de carros */
+/* PASSO 3.2: TRAZ O CONTEÚDO PRINCIPAL PARA FRENTE */
+
+/* Aplique a regra para o cabeçalho, se ele estiver sendo coberto */
+header {
+    position: relative; 
+    z-index: 10; 
+}
+
+/* Aplique a regra para o conteúdo principal */
+main {
+    position: relative; 
+    z-index: 10;
+}
